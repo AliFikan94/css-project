@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Web Designing - Contact Us</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f0f2f5; /* light gray background matching the screenshot */
+      color: #333;
+      line-height: 1.5;
+    }
+
+    /* ===== Header / Navigation ===== */
+    .header {
+      background-color: #ffffff;
+      padding: 12px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: #0a2e6b;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0a2e6b;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #0a2e6b;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #0a2e6b;
+    }
+
+    .btn-contact {
+      background-color: #0a2e6b;
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .btn-contact:hover {
+      background-color: #08305a;
+    }
+
+    /* ===== Main Container ===== */
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 25px;
+    }
+
+    /* ===== Left Panel - Get In Touch ===== */
+    .left-panel {
+      flex: 1.1;
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .panel-header {
+      background-color: #0a2e6b;
+      color: white;
+      text-align: center;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .contact-item {
+      padding: 28px 20px;
+      text-align: center;
+      border-right: 1px solid #eaeaea;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .contact-item:nth-child(2n) {
+      border-right: none;
+    }
+
+    .contact-item:nth-child(3),
+    .contact-item:nth-child(4) {
+      border-bottom: none;
+    }
+
+    .contact-item .icon {
+      font-size: 28px;
+      color: #0a2e6b;
+      margin-bottom: 10px;
+    }
+
+    .contact-item h3 {
+      font-size: 16px;
+      color: #222;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .contact-item p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ===== Right Panel - Contact Form ===== */
+    .right-panel {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .form-body {
+      padding: 25px 22px 30px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      flex: 1;
+      position: relative;
+    }
+
+    .form-group.full {
+      flex: 1 1 100%;
+    }
+
+    .form-group label {
+      display: none; /* labels are shown via placeholders + icons */
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #777;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px 11px 36px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #0a2e6b;
+    }
+
+    textarea {
+      height: 90px;
+      resize: vertical;
+      padding-left: 12px; /* no icon for message */
+    }
+
+    .required::after {
+      content: " *";
+      color: #c00;
+    }
+
+    /* Captcha section */
+    .captcha-section {
+      margin: 18px 0 20px;
+    }
+
+    .captcha-section label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    .captcha-box {
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 22px;
+      letter-spacing: 8px;
+      color: #333;
+      text-align: center;
+      user-select: none;
+      /* Simple visual distortion effect */
+      text-shadow: 1px 1px 0 #aaa;
+      transform: skewX(-8deg);
+      display: inline-block;
+    }
+
+    .captcha-hint {
+      font-size: 12px;
+      color: #777;
+      margin-top: 6px;
+    }
+
+    /* Submit button */
+    .submit-btn {
+      background-color: #0a2e6b;
+      color: white;
+      border: none;
+      padding: 11px 32px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: #08305a;
+    }
+
+    /* Simple icon fonts using Unicode (no external libraries) */
+    .icon-phone::before { content: "☎"; }
+    .icon-email::before { content: "✉"; }
+    .icon-location::before { content: "📍"; }
+    .icon-clock::before { content: "🕒"; }
+    .icon-user::before { content: "👤"; }
+    .icon-mobile::before { content: "📱"; }
+    .icon-mail::before { content: "✉"; }
+    .icon-send::before { content: "➤"; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">EWD</div>
+      <div class="logo-text">
+        EXPERT
+        <span>WEB DESIGNING</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Our Capabilities</a>
+      <a href="#">Blogs</a>
+      <a href="#">Courses</a>
+      <a href="#">Career</a>
+      <a href="#">Inquiry</a>
+      <a href="#" class="btn-contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <div class="container">
+
+    <!-- LEFT SIDE: Get In Touch -->
+    <div class="left-panel">
+      <div class="panel-header">Get In Touch With Us Now!</div>
+
+      <div class="contact-grid">
+        <!-- Phone -->
+        <div class="contact-item">
+          <div class="icon icon-phone"></div>
+          <h3>Phone Number</h3>
+          <p>+91 80004 36640</p>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-item">
+          <div class="icon icon-email"></div>
+          <h3>Email</h3>
+          <p>info@expertwebdesigning.com<br>
+             sales@expertwebdesigning.com</p>
+        </div>
+
+        <!-- Location -->
+        <div class="contact-item">
+          <div class="icon icon-location"></div>
+          <h3>Location</h3>
+          <p>518, Rhythm Plaza, Amar Javan Circle,<br>
+             Nikol, Ahmedabad, Gujarat – 382350</p>
+        </div>
+
+        <!-- Working Hours -->
+        <div class="contact-item">
+          <div class="icon icon-clock"></div>
+          <h3>Working Hours</h3>
+          <p>Monday To Saturday<br>
+             09:00 AM To 08:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Contact Form -->
+    <div class="right-panel">
+      <div class="panel-header">Contact Us</div>
+
+      <div class="form-body">
+        <form>
+          <!-- First Name + Last Name -->
+          <div class="form-row">
+            <div class="form-group">
+              <div class="input-wrapper">
+                <i class="icon-user"></i>
+                <input type="text" placeholder="First Name *" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <i class="icon-user"></i>
+                <input type="text" placeholder="Last Name">
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile + Email -->
+          <div class="form-row">
+            <div class="form-group">
+              <div class="input-wrapper">
+                <i class="icon-mobile"></i>
+                <input type="tel" placeholder="Mobile No *" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <i class="icon-mail"></i>
+                <input type="email" placeholder="Email ID *" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-row">
+            <div class="form-group full">
+              <textarea placeholder="Message"></textarea>
+            </div>
+          </div>
+
+          <!-- Captcha -->
+          <div class="captcha-section">
+            <label class="required">Please type the characters</label>
+            <!-- Simulated captcha image using text (in real sites this would be an image) -->
+            <div class="captcha-box">p s t s s</div>
+            <input type="text" placeholder="" style="padding-left:12px; margin-top:8px;" required>
+            <p class="captcha-hint">This helps us prevent spam, thank you.</p>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="submit-btn">
+            Submit <span class="icon-send"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

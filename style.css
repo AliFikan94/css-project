@@ -1,0 +1,84 @@
+* {
+    padding: 0;
+    margin: 0;
+
+
+}
+
+body {
+    font-family: poppin;
+
+}
+
+header {
+
+     background-color: #f8f9fa;
+            padding: 20px 0;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #000000;
+                nav a {
+                    text-decoration: none;
+                    padding: 10px;
+
+                
+
+            }
+
+
+}
+p {
+    font-size: small;
+}
+.contact-card-container {
+
+    display: grid;
+    grid-template-columns: auto auto auto;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+article {
+    width: 250px;
+    height: 200px;
+    padding-top: 90px;
+    margin: 10;
+    color: navy;
+    font-size: 20px;
+
+}
+
+.in-touch {
+    width: 600px;
+    margin-top: 30px;
+
+}
+.hr {
+    height: 250px;
+    width: 1px;
+    background-color: gray;
+
+}
+.bt {
+    border-top: 1px solid black;
+
+
+}
+section {
+
+
+    h3 {
+        text-align: center;
+        margin-top: 20px;
+        background-color: navy;
+        color: white;
+        padding: 10px;
+        width: 600px;
+
+    }
+    
+}
